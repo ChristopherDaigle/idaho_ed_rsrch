@@ -101,7 +101,8 @@ def inflation_index() -> dict[int, float]:
     """Computes the multiplier that converts a year's dollars to 2013 dollars.
 
     Returns:
-        A dict mapping year to the 2013 annual-average CPI divided by that year's.
+        A dict mapping each year to the 2013 annual-average CPI divided by
+        that year's.
     """
     annual = {year: sum(v) / 12 for year, v in CPI_MONTHLY.items()}
     return {year: annual[2013] / a for year, a in annual.items()}

@@ -19,8 +19,9 @@ def load() -> pd.DataFrame:
     """Loads the published values.
 
     Returns:
-        A DataFrame with columns table, row, statistic, printed (text, as printed),
-        pdf_page and print_slip (empty when the number is not a slip).
+        A DataFrame with columns table, row, statistic, printed (the text as
+        printed), pdf_page and print_slip (empty when the number is not a
+        slip).
     """
     data.verify(paths.THESIS_2016_PUBLISHED_VALUES)
     return pd.read_csv(paths.THESIS_2016_PUBLISHED_VALUES,
