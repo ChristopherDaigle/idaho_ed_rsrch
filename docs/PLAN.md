@@ -16,8 +16,8 @@ One home for the data, code and checks behind the Idaho school-funding research:
 
 | Stage | What | Status |
 |---|---|---|
-| 0 | Reproduce the 2016 thesis from its own files | Done: 177 printed values compared, every difference explained (`docs/REPRODUCTION_THESIS_2016.md`) |
-| 1 | Organize the data: sources with checksums, a tidy panel, a data dictionary, tests that tie the master to public sources | Done for test results, revenue, expenditure and attendance; lunch, poverty and four-day sources still to trace |
+| 0 | Reproduce the 2016 thesis from its own files | Done: 177 printed values, checked against the PDF, compared with tables computed from the data; every difference explained (`docs/REPRODUCTION_THESIS_2016.md`) |
+| 1 | Organize the data: sources with checksums, a tidy panel, a data dictionary, tests that tie the master to public sources | Done: every column the thesis uses is traced to a source file (`docs/PROVENANCE.md`) |
 | 2 | Rebuild the panel from `data/raw` alone, without the 2016 master, and show it matches | Next |
 | 3 | Reproduce the 2018 paper (needs `ISATMetrics2.dta` and `DaigleProjectDo.do`) | Waiting for files |
 | 4 | Analysis panel v1: grades, outcomes and the exposure measure fixed by decision (`docs/DECISIONS.md`) | After stage 2 |
@@ -28,11 +28,13 @@ One home for the data, code and checks behind the Idaho school-funding research:
 
 ```
 data/
-  MANIFEST.csv          every source file with its checksum
+  MANIFEST.csv          every source file with its checksum and origin
   raw/                  public source files, never edited
   legacy/thesis_2016/   the 2016 master and do-file, never edited
   processed/            built by scripts; committed so articles can cite a version
-docs/                   plan, sources, decisions, data dictionary, reproduction report
+papers/                 the published thesis and 2018 paper
+outputs/thesis_2016/    reproduced tables, generated and committed
+docs/                   plan, sources, provenance, decisions, data dictionary, reproduction report
 src/idaho_ed/           the package: paths, loaders, source readers, pipelines, estimators
 scripts/                one entry point per output
 tests/                  reproduction and source checks

@@ -1,6 +1,6 @@
 # Data sources
 
-Every file under `data/raw` and `data/legacy` is listed in `data/MANIFEST.csv` with its size, SHA-256 checksum and its name in the 2016 working archive. `python scripts/verify_data.py` checks them all; the loaders in `src/idaho_ed` check each file again when they read it. Files are never edited in place. A corrected or newer version is added beside the old one with a new name and a new manifest row.
+Every file under `data/raw`, `data/legacy` and `papers` is listed in `data/MANIFEST.csv` with its size, SHA-256 checksum and origin (for source files, the name in the 2016 working archive). `python scripts/verify_data.py` checks them all; the loaders in `src/idaho_ed` check each file again when they read it. Files are never edited in place. A corrected or newer version is added beside the old one with a new name and a new manifest row.
 
 ## Raw sources (`data/raw`)
 
@@ -23,7 +23,8 @@ The district master and do-file exactly as the 2016 thesis used them. They are k
 | `isat_district_master_math_2016-03-26.dta` | Mathematics rows of the master, 8,350 rows: one per district, grade and year, with outcomes, finance and controls merged on. This is the file `Math2.do` opens. |
 | `isat_district_master_all_subjects_2016-03-26.dta` | The same master for every subject |
 | `isat_district_master_2016-03-23.csv` | The CSV saved three days earlier |
-| `Math2.do` | The Stata do-file behind the thesis results chapter |
+| `Math2.do` | The Stata do-file behind the thesis results chapter. Lines 787 to 791 run the models of Tables 6.1 to 6.5; Table 6.6's model is not in the file |
+| `published_values.csv` | Every number printed in thesis Tables 5.5 and 6.1 to 6.6, with its PDF page and any print-slip note; checked against `papers/` by `tests/test_published.py` |
 
 ## How the master relates to the raw sources (checked in `tests/test_sources.py`)
 
@@ -32,6 +33,11 @@ The district master and do-file exactly as the 2016 thesis used them. They are k
 - **Expenditure** equals the All Funds total expenditures for the same fiscal year.
 - **The thesis's "membership" is average daily attendance (ADA)** from the same workbook, not enrollment. Every per-pupil figure in the thesis is per student in ADA. In FY2011 the workbook reports only first-reporting-period ADA, and the master uses it; every other year is full-term ADA. Relative to the neighboring years, the 2011 figures run about 2 percent lower, which raises 2011 per-pupil amounts by about 2 percent.
 - **Year** means the spring test year and the fiscal year that ends that June (spring 2010 tests, FY2010 money).
+- **Census poverty and population** equal the SAIPE file for the same year.
+- **Free or reduced lunch counts** equal the Kids Count file, where school year 2006-2007 maps to 2007.
+- **The four-day-week flag** equals the 2014 compilation's "4DAY WEEKS" column for the same year.
+
+So every column the thesis uses is traced to a file in `data/raw`. Where each file came from is in `docs/PROVENANCE.md`.
 
 ## Known data issues
 
@@ -41,7 +47,10 @@ The district master and do-file exactly as the 2016 thesis used them. They are k
 - Coverage differs by variable. Of 158 district IDs, 147 ever have finance data. The controls cover fewer: about 105 to 108 districts a year for lunch counts and about 112 to 115 for Census poverty and the four-day-week flag, mostly because charters lack them. This is why the thesis regressions use about 107 districts.
 - Grade 9 has no results in 2008 and 2009. Grades 11 and 12 appear from 2008 for 13 to 59 districts a year with pass rates near 25 percent, which suggests students retesting for the graduation requirement (to confirm).
 - The Census 2013 file had a second copy marked "conflicted copy" in the 2016 archive that is not identical; `USSD13.xls` is the one kept here.
-- Where the master's lunch counts, Census poverty and four-day flag came from is not yet traced: they do not match the 2014 compilation file as it stands. This is the next provenance task.
+
+## Published papers (`papers`)
+
+The 2016 thesis and the 2018 paper as published on quantchris.com. The thesis PDF differs from the "FINAL" draft in the 2016 archive (different checksum); the published copy is the one kept here and checked against.
 
 ## Not in this repository
 
