@@ -10,13 +10,59 @@ readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Christopher Daigle", email = "pcjdaigle@gmail.com" }]
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10", "openpyxl>=3.1", "xlrd>=2.0"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "openpyxl>=3.1",
+    "xlrd>=2.0",
+    "pypdf>=4.0",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = [
+    "pytest>=7",
+    "linearmodels>=6.0",
+    "yapf>=0.40",
+    "pylint>=3.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    # openpyxl skips an Excel extension in the 2014 compilation file; no
+    # cell values are affected.
+    "ignore:Unknown extension is not supported:UserWarning:openpyxl",
+]
+
+# Google Python Style Guide: https://google.github.io/styleguide/pyguide.html
+[tool.yapf]
+based_on_style = "google"
+
+[tool.pylint.main]
+load-plugins = ["pylint.extensions.docparams"]
+
+[tool.pylint.format]
+max-line-length = 80
+indent-string = "    "
+
+[tool.pylint.basic]
+# Short names allowed by the guide for counters, data frames and math.
+good-names = ["i", "j", "k", "b", "c", "d", "f", "p", "r", "s", "t", "x", "y", "df", "_"]
+
+[tool.pylint.parameter_documentation]
+default-docstring-type = "google"
+accept-no-param-doc = false
+accept-no-return-doc = false
+
+[tool.pylint."messages control"]
+disable = [
+    # Thesis variable names (LInfStatePPE) are kept as in Math2.do on purpose.
+    "invalid-name",
+    # Test functions describe themselves by name.
+    "missing-function-docstring",
+    "redefined-outer-name",
+]
