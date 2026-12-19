@@ -14,8 +14,7 @@ dependencies = [
     "numpy>=1.24",
     "pandas>=2.0",
     "scipy>=1.10",
-    "openpyxl>=3.1",
-    "xlrd>=2.0",
+    "python-calamine>=0.2",
     "pypdf>=4.0",
 ]
 
@@ -32,11 +31,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = [
-    # openpyxl skips an Excel extension in the 2014 compilation file; no
-    # cell values are affected.
-    "ignore:Unknown extension is not supported:UserWarning:openpyxl",
-]
+filterwarnings = ["error"]
 
 # Google Python Style Guide: https://google.github.io/styleguide/pyguide.html
 [tool.yapf]

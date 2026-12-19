@@ -1,5 +1,8 @@
 """Readers for the raw source files in data/raw.
 
+Excel files are read with the calamine engine, which pandas recommends for
+both .xls and .xlsx.
+
 One function per source. Each returns the source's own values with minimal
 reshaping (renamed keys, numeric types), so a test can compare it with the 2016
 master column by column. Nothing here imputes, corrects or filters values
@@ -55,8 +58,8 @@ def isat_district(subject: str | None = 'Mathematics') -> pd.DataFrame:
         subject: Subject to keep, as spelled in the files, or None for all.
 
     Returns:
-        The yearly files stacked, with a `year` column added. Suppressed cells are
-        missing.
+        The yearly files stacked, with a `year` column added. Suppressed
+        cells are missing.
     """
     frames = []
     for year in YEARS:
@@ -83,20 +86,22 @@ def sde_finance(fiscal_year: int, sheet: str = 'all_rev') -> pd.DataFrame:
 
     Returns:
         One row per district with the sheet's own column names, plus
-        `fiscal_year`, `district_id` and `district_name`. Total and blank rows are
-        dropped.
+        `fiscal_year`, `district_id` and `district_name`. Total and blank
+        rows are dropped.
 
     Raises:
         KeyError: The workbook has no such sheet.
     """
     data.verify(SDE_FINANCE)
     prefix = f'FY{fiscal_year} {SDE_SHEETS[sheet]}'
-    names = [
-        s for s in pd.ExcelFile(SDE_FINANCE).sheet_names if s.startswith(prefix)
-    ]
+    with pd.ExcelFile(SDE_FINANCE, engine='calamine') as book:
+        names = [s for s in book.sheet_names if s.startswith(prefix)]
     if not names:
         raise KeyError(prefix)
-    raw = pd.read_excel(SDE_FINANCE, sheet_name=names[0], header=None)
+    raw = pd.read_excel(SDE_FINANCE,
+                        sheet_name=names[0],
+                        header=None,
+                        engine='calamine')
     first = raw.iloc[:, 0].astype(str).str.strip()
     header_row = int(first[first.str.startswith('School District')].index[0])
     columns = [
@@ -142,7 +147,7 @@ def saipe(year: int) -> pd.DataFrame:
     """
     path = paths.RAW / 'census_saipe' / f'saipe_school_districts_{year}.xls'
     data.verify(path)
-    raw = pd.read_excel(path, header=None, skiprows=3)
+    raw = pd.read_excel(path, header=None, skiprows=3, engine='calamine')
     raw = raw[raw[0] == 'ID'].iloc[:, :7]
     raw.columns = [
         'state', 'state_fips', 'census_lea', 'census_name', 'population',
@@ -165,8 +170,8 @@ def kids_count_frl() -> pd.DataFrame:
     the hand fixes in KIDS_COUNT_NAME_FIXES. The statewide rows are dropped.
 
     Returns:
-        One row per district and year with `district_id`, `year`, `kids_count_name`
-        and `frl_count`.
+        One row per district and year with `district_id`, `year`,
+        `kids_count_name` and `frl_count`.
 
     Raises:
         ValueError: A district name cannot be matched to a district number.
@@ -195,11 +200,11 @@ def compilation() -> pd.DataFrame:
     """Reads the 2014 district-year finance compilation.
 
     Returns:
-        The file's rows with `district_id` and `year` renamed; other columns keep
-        their names (including '4DAY WEEKS').
+        The file's rows with `district_id` and `year` renamed; other columns
+        keep their names (including '4DAY WEEKS').
     """
     data.verify(COMPILATION)
-    raw = pd.read_excel(COMPILATION)
+    raw = pd.read_excel(COMPILATION, engine='calamine')
     return raw.rename(columns={
         'District Number': 'district_id',
         'Year': 'year'
