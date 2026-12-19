@@ -79,7 +79,11 @@ def results_long(models: dict[str, estimators.FEResult],
         for statistic in FIT_STATISTICS:
             records.append(
                 (table, 'fit', statistic, float(getattr(result, statistic))))
-    return pd.DataFrame(records, columns=['table', 'row', 'statistic', 'value'])
+    out = pd.DataFrame(records, columns=['table', 'row', 'statistic', 'value'])
+    # Ten significant digits: beyond that, results vary with the numerical
+    # libraries installed, and the committed outputs must be reproducible.
+    out['value'] = [float(f'{v:.10g}') for v in out['value']]
+    return out
 
 
 def render_markdown(models: dict[str, estimators.FEResult],

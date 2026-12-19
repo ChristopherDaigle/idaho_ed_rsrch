@@ -32,7 +32,8 @@ class FEResult:  # pylint: disable=too-many-instance-attributes
         rho: Share of variance due to the group effects.
         r2_within: Within R-squared.
         r2_between: Between R-squared (squared correlation of group means).
-        r2_overall: Overall R-squared (squared correlation of fitted and actual).
+        r2_overall: Overall R-squared (squared correlation of fitted and
+            actual values).
         fvalue: F statistic for all coefficients being zero.
         bse_cluster: Cluster-robust standard errors, if requested.
         nclusters: Number of clusters, if requested.
@@ -106,14 +107,19 @@ def within_fe(df: pd.DataFrame,
         outcome: Name of the dependent variable.
         regressors: Names of the regressors.
         group: Name of the group (fixed effect) identifier.
-        cluster: Name of a cluster identifier for robust standard errors, or None.
+        cluster: Name of a cluster identifier for robust standard errors, or
+            None.
 
     Returns:
         An FEResult.
     """
     # One local per quantity in the formulas, so each step can be checked.
     # pylint: disable=too-many-locals
-    sample = df.dropna(subset=[outcome, *regressors, group])
+    # Columns are converted to double precision first: some master columns
+    # are stored in single precision, and averaging those directly gives
+    # results that vary in the last digits between installations.
+    sample = df.dropna(subset=[outcome, *regressors, group]).astype(
+        {c: float for c in [outcome, *regressors]})
     groups = sample.groupby(group)
     y = sample[outcome].to_numpy(float)
     x = sample[regressors].to_numpy(float)
@@ -184,7 +190,7 @@ def xtsum(df: pd.DataFrame,
     Returns:
         A dict with N, n, mean, sd_overall, sd_between and sd_within.
     """
-    sample = df[[group, variable]].dropna()
+    sample = df[[group, variable]].dropna().astype({variable: float})
     x = sample[variable].to_numpy(float)
     mean = x.mean()
     group_means = sample.groupby(group)[variable].mean()
