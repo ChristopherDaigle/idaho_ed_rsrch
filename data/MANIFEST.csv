@@ -1,4 +1,4 @@
-path,bytes,sha256,original_name_in_2016_archive
+path,bytes,sha256,origin
 data/raw/isat/district/isat_district_spring2007.csv,930239,a575c72ef44b2f7a069f6bbe6749cecaccd385a8715ec2f2fd9d0469d07e2312,ISAT/Districts/Excel/Spring 2007 DistrictsScoresandDemosDataFile11142014.csv
 data/raw/isat/district/isat_district_spring2008.csv,987149,c8cecd9bf9e7de2091086c16743ad84233c2fd420c354bec1b4be3a3dbd93c54,ISAT/Districts/Excel/Spring 2008 DistrictsScoresandDemosDataFile11142014.csv
 data/raw/isat/district/isat_district_spring2009.csv,1001458,8c9c9709f4510457930f666f2d7973cbc986cadeda51fb68a220bebbf3b2aa91,ISAT/Districts/Excel/Spring 2009 DistrictsScoresandDemosDataFile11142014.csv
@@ -29,3 +29,6 @@ data/legacy/thesis_2016/isat_district_master_math_2016-03-26.dta,3321400,ee08866
 data/legacy/thesis_2016/isat_district_master_all_subjects_2016-03-26.dta,10883757,18ba7ecfa6e430cdfc0e57c85e3b13e7adee35c53a8a98c10b32d64296f39616,ISAT/Districts/STATA/ISATDistrictMaster03262016.dta
 data/legacy/thesis_2016/isat_district_master_2016-03-23.csv,8814801,7b93f1d1db20e07f0b98c64cac83808f9c598673dede1924b635588ece04dc15,ISAT/Districts/Excel/ISAT District Master 23Mar2016.csv
 data/legacy/thesis_2016/Math2.do,32128,d1082338b20e1bb41e16790841270a802284fcfedcd8e4c8003b2acead99fca4,ISAT/Districts/STATA/Math2.do
+papers/daigle-2016-idaho-state-funding-thesis.pdf,2584543,25d29c2c3afc71a85b7248f9dd51ae71819a61d5fbc1363fcf49986e0908264c,"Published thesis PDF, as posted at quantchris.com assets/papers"
+papers/daigle-2018-idaho-funding-by-year.pdf,366205,15912e44c2a504c515254b814dd0330195f999f05b6c0f8c7105454197a5fb25,"Published 2018 paper PDF, as posted at quantchris.com assets/papers"
+data/legacy/thesis_2016/published_values.csv,6474,ca60f9102f1266da9145e731296ab5472399e2948b97365a1b5466298bf6947a,Transcribed from papers/daigle-2016-idaho-state-funding-thesis.pdf; checked by tests/test_published.py
