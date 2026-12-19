@@ -1,0 +1,178 @@
+table,row,statistic,printed,pdf_page,print_slip,reproduced,difference,grade
+5.5,allp,N,6780,26,,6780,0,exact
+5.5,allp,n,1803,26,,1803,0,exact
+5.5,allp,mean,39.90792,26,,39.90792035,3.478003023e-07,exact
+5.5,allp,sd_overall,11.74975,26,,11.74974858,-1.421076135e-06,exact
+5.5,allp,sd_between,9.563374,26,,9.563374233,2.332621722e-07,exact
+5.5,allp,sd_within,8.572127,26,,8.572127014,1.37113858e-08,exact
+5.5,LInfStatePPE,N,8101,26,,8101,0,exact
+5.5,LInfStatePPE,n,1958,26,,1958,0,exact
+5.5,LInfStatePPE,mean,8.808011,26,,8.808011021,2.138274802e-08,exact
+5.5,LInfStatePPE,sd_overall,0.3070856,26,,0.3070856445,4.446030955e-08,exact
+5.5,LInfStatePPE,sd_between,0.3122593,26,,0.3122593126,1.260473603e-08,exact
+5.5,LInfStatePPE,sd_within,0.0993597,26,,0.09935967684,-2.316089005e-08,exact
+5.5,Pov517Prop,N,7148,26,,7148,0,exact
+5.5,Pov517Prop,n,1654,26,,1654,0,exact
+5.5,Pov517Prop,mean,0.2374386,26,,0.2374385821,-1.790762652e-08,exact
+5.5,Pov517Prop,sd_overall,0.1015368,26,,0.1015368224,2.242254908e-08,exact
+5.5,Pov517Prop,sd_between,0.0928692,26,,0.09286919652,-3.481680305e-09,exact
+5.5,Pov517Prop,sd_within,0.0516076,26,,0.05160755124,-4.875861571e-08,exact
+5.5,FRLProp,N,6848,26,,6848,0,exact
+5.5,FRLProp,n,1577,26,,1577,0,exact
+5.5,FRLProp,mean,0.5289006,26,,0.5289005582,-4.183840729e-08,exact
+5.5,FRLProp,sd_overall,0.1449145,26,,0.1449144721,-2.791019055e-08,exact
+5.5,FRLProp,sd_between,0.1409663,26,,0.1409663082,8.22339763e-09,exact
+5.5,FRLProp,sd_within,0.0484852,26,,0.04848522862,2.86197873e-08,exact
+5.5,Day,N,7156,26,,7156,0,exact
+5.5,Day,n,1662,26,,1662,0,exact
+5.5,Day,mean,0.2135271,26,,0.2135271101,1.011738401e-08,exact
+5.5,Day,sd_overall,0.4098253,26,,0.4098252727,-2.732677612e-08,exact
+5.5,Day,sd_between,0.37924,26,,0.3792399716,-2.841302377e-08,exact
+5.5,Day,sd_within,0.1908344,26,,0.1908343692,-3.076675739e-08,exact
+6.1,LInfStatePPE,coef,5.4860604,26,digits transposed in print (5.4806 printed as 5.4861),5.480604034,-0.005456366472,differs
+6.1,LInfStatePPE,se,1.5221400,26,,1.522139525,-4.746323832e-07,exact
+6.1,LInfStatePPE,t,3.60,26,,3.600592418,0.0005924175737,exact
+6.1,FRLProp,coef,-16.5313000,26,,-16.5313001,-9.850099403e-08,exact
+6.1,FRLProp,se,3.1912840,26,,3.191283949,-5.099300493e-08,exact
+6.1,FRLProp,t,-5.18,26,,-5.180140772,-0.0001407717558,exact
+6.1,Day,coef,0.8947665,26,sign dropped in print; the printed t (-1.10) is negative,-0.8947664804,-1.78953298,differs
+6.1,Day,se,0.8109103,26,,0.8109102504,-4.959538857e-08,exact
+6.1,Day,t,-1.10,26,,-1.103410001,-0.003410001199,exact
+6.1,const,coef,1.5731040,26,,1.573104174,1.741940998e-07,exact
+6.1,fit,nobs,5669,26,,5669,0,exact
+6.1,fit,ngroups,1428,26,,1428,0,exact
+6.1,fit,df_resid,4238,26,,4238,0,exact
+6.1,fit,fvalue,22.42,26,,22.41545246,-0.004547542616,exact
+6.1,fit,r2_overall,0.0156,26,overall and within R-squared swapped in print,0.002076168184,-0.01352383182,differs
+6.1,fit,r2_between,0.0017,26,,0.001666133642,-3.386635837e-05,exact
+6.1,fit,r2_within,0.0021,26,overall and within R-squared swapped in print,0.01561963051,0.01351963051,differs
+6.2,LInfStatePPE,coef,5.190941,27,,5.190940557,-4.425893154e-07,exact
+6.2,LInfStatePPE,se,1.532907,27,,1.532907084,8.369033311e-08,exact
+6.2,LInfStatePPE,t,3.39,27,,3.38633738,-0.003662620102,exact
+6.2,LInfLclPPE,coef,-0.0452202,27,,-0.04522016451,3.548683403e-08,exact
+6.2,LInfLclPPE,se,0.3016837,27,,0.3016837198,1.981716724e-08,exact
+6.2,LInfLclPPE,t,-0.15,27,,-0.1498926244,0.0001073755635,exact
+6.2,FRLProp,coef,-16.98962,27,,-16.98961572,4.2777502e-06,exact
+6.2,FRLProp,se,3.202287,27,,3.202287255,2.552464573e-07,exact
+6.2,FRLProp,t,-5.31,27,,-5.305462742,0.004537257888,exact
+6.2,Day,coef,-0.8409242,27,,-0.8409241537,4.625527572e-08,exact
+6.2,Day,se,0.811265,27,,0.8112649741,-2.593792814e-08,exact
+6.2,Day,t,-1.04,27,,-1.036559177,0.003440823121,exact
+6.2,const,coef,4.684278,27,,4.684276752,-1.247884122e-06,last digit
+6.2,fit,nobs,5625,27,,5625,0,exact
+6.2,fit,ngroups,1426,27,,1426,0,exact
+6.2,fit,df_resid,4195,27,,4195,0,exact
+6.2,fit,fvalue,16.54,27,,16.54111959,0.001119585475,exact
+6.2,fit,r2_overall,0.0015,27,,0.001535090829,3.509082885e-05,exact
+6.2,fit,r2_between,0.0011,27,,0.001096294565,-3.705434631e-06,exact
+6.2,fit,r2_within,0.0155,27,,0.01552732327,2.732326532e-05,exact
+6.3,LInfStatePPE,coef,20.89238,28,,20.89238005,4.83354583e-08,exact
+6.3,LInfStatePPE,se,2.03559,28,digit dropped in print (2.035559 printed as 2.03559),2.035558917,-3.108343475e-05,differs
+6.3,LInfStatePPE,t,10.26,28,,10.26370688,0.003706875942,exact
+6.3,LInfLclPPE,coef,0.1963097,28,,0.1963097213,2.129981033e-08,exact
+6.3,LInfLclPPE,se,0.4006081,28,,0.4006080945,-5.491081922e-09,exact
+6.3,LInfLclPPE,t,0.49,28,,0.4900293429,2.934286801e-05,exact
+6.3,FRLProp,coef,-45.84493,28,,-45.84492952,4.845462342e-07,exact
+6.3,FRLProp,se,4.252341,28,,4.252341479,4.792549761e-07,exact
+6.3,FRLProp,t,-10.78,28,,-10.78110254,-0.001102538239,exact
+6.3,Day,coef,-2.15597,28,,-2.155969756,2.444301832e-07,exact
+6.3,Day,se,1.077285,28,,1.077284898,-1.017701701e-07,exact
+6.3,Day,t,-2.00,28,,-2.001299525,-0.00129952542,exact
+6.3,const,coef,-85.4883,28,,-85.48830093,-9.274843364e-07,exact
+6.3,fit,nobs,5625,28,,5625,0,exact
+6.3,fit,ngroups,1426,28,,1426,0,exact
+6.3,fit,df_resid,4195,28,,4195,0,exact
+6.3,fit,fvalue,93.77,28,,93.77200219,0.002002185829,exact
+6.3,fit,r2_overall,0.0447,28,,0.04469229903,-7.700970986e-06,exact
+6.3,fit,r2_between,0.0092,28,,0.009239764256,3.976425559e-05,exact
+6.3,fit,r2_within,0.0821,28,,0.08207457012,-2.542987669e-05,exact
+6.4,LInfStatePPE,coef,24.52106,29,,24.52105642,-3.581466984e-06,exact
+6.4,LInfStatePPE,se,2.124847,29,,2.124846985,-1.524078996e-08,exact
+6.4,LInfStatePPE,t,11.54,29,,11.54015164,0.0001516412307,exact
+6.4,LInfLclPPE,coef,0.42782,29,,0.4278200404,4.042620144e-08,exact
+6.4,LInfLclPPE,se,0.4011502,29,,0.4011501847,-1.527703875e-08,exact
+6.4,LInfLclPPE,t,1.07,29,,1.066483469,-0.003516531417,exact
+6.4,LInfFedPPE,coef,3.95728,29,,3.957279602,-3.978035452e-07,exact
+6.4,LInfFedPPE,se,0.691932,29,,0.6919320414,4.135495069e-08,exact
+6.4,LInfFedPPE,t,5.72,29,,5.7191738,-0.0008262001464,exact
+6.4,FRLProp,coef,-49.71876,29,,-49.71875869,1.310483185e-06,exact
+6.4,FRLProp,se,4.290168,29,,4.290168236,2.355057456e-07,exact
+6.4,FRLProp,t,-11.59,29,,-11.58899977,0.00100023117,exact
+6.4,Day,coef,-1.921514,29,,-1.921513646,3.542593494e-07,exact
+6.4,Day,se,1.074019,29,,1.074019032,3.191081221e-08,exact
+6.4,Day,t,-1.79,29,,-1.789087147,0.0009128528923,exact
+6.4,const,coef,-145.5756,29,,-145.5756276,-2.755554431e-05,exact
+6.4,fit,nobs,5625,29,,5625,0,exact
+6.4,fit,ngroups,1426,29,,1426,0,exact
+6.4,fit,df_resid,4194,29,,4194,0,exact
+6.4,fit,fvalue,82.13,29,,82.12643071,-0.003569294023,exact
+6.4,fit,r2_overall,0.0435,29,,0.04347410257,-2.58974304e-05,exact
+6.4,fit,r2_between,0.0095,29,,0.009482511849,-1.748815074e-05,exact
+6.4,fit,r2_within,0.0892,29,,0.08917805806,-2.194194055e-05,exact
+6.5,LInfStatePPE,coef,14.6107,31,,14.61070376,3.756921172e-06,exact
+6.5,LInfStatePPE,se,4.312496,31,,4.312495921,-7.861383811e-08,exact
+6.5,LInfStatePPE,t,3.39,31,,3.387992481,-0.002007518786,exact
+6.5,LInfLclPPE,coef,-0.6712446,31,,-0.6712446412,-4.116932806e-08,exact
+6.5,LInfLclPPE,se,0.8068757,31,,0.8068757193,1.932387239e-08,exact
+6.5,LInfLclPPE,t,-0.83,31,,-0.8319058624,-0.001905862444,exact
+6.5,FRLProp,coef,-16.02595,31,,-16.02594614,3.86397474e-06,exact
+6.5,FRLProp,se,9.650636,31,,9.650635999,-5.298552708e-10,exact
+6.5,FRLProp,t,-1.66,31,,-1.660610362,-0.0006103615249,exact
+6.5,Day,coef,1.100977,31,,1.10097718,1.804930556e-07,exact
+6.5,Day,se,2.228671,31,,2.22867143,4.300974128e-07,exact
+6.5,Day,t,0.49,31,,0.4940060547,0.004006054739,exact
+6.5,L1LInfStatePPE,coef,10.23436,31,,10.23436462,4.615007501e-06,exact
+6.5,L1LInfStatePPE,se,3.802487,31,,3.802487448,4.479055735e-07,exact
+6.5,L1LInfStatePPE,t,0.69,31,printed 0.69; coefficient over se is 2.69,2.691492018,2.001492018,differs
+6.5,L2LInfStatePPE,coef,23.31958,31,,23.31958186,1.85853742e-06,exact
+6.5,L2LInfStatePPE,se,3.716551,31,,3.71655099,-9.809064672e-09,exact
+6.5,L2LInfStatePPE,t,6.27,31,,6.274522244,0.004522243899,exact
+6.5,L3LInfStatePPE,coef,28.60319,31,,28.60318623,-3.769190798e-06,exact
+6.5,L3LInfStatePPE,se,4.41477,31,,4.414776791,6.791327785e-06,last digit
+6.5,L3LInfStatePPE,t,6.48,31,,6.478965434,-0.00103456578,exact
+6.5,const,coef,-587.6762,31,,-587.6761726,2.735580176e-05,exact
+6.5,fit,nobs,2004,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",1993,-11,differs
+6.5,fit,ngroups,728,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",727,-1,last digit
+6.5,fit,df_resid,1268,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",1259,-9,differs
+6.5,fit,fvalue,25.07,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",24.57594674,-0.4940532572,differs
+6.5,fit,r2_overall,0.0434,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",0.04611710372,0.002717103719,differs
+6.5,fit,r2_between,0.539,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",0.0342942376,-0.5047057624,differs
+6.5,fit,r2_within,0.1366,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",0.1202151119,-0.0163848881,differs
+6.5,fit,sigma_u,33.133606,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",20.36467987,-12.76892613,differs
+6.5,fit,sigma_e,12.530601,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",12.68159037,0.1509893667,differs
+6.5,fit,rho,0.87487291,31,"fit block of Table 6.5 comes from a different run (8 regressors, N 2004)",0.7205721267,-0.1543007833,differs
+6.6,LInfStatePPE,coef,13.212,32,,13.21199679,-3.211449584e-06,exact
+6.6,LInfStatePPE,se,4.325421,32,,4.325421471,4.707412868e-07,exact
+6.6,LInfStatePPE,t,3.05,32,,3.054499285,0.004499284734,exact
+6.6,LInfLclPPE,coef,-0.3287455,32,,-0.3287455375,-3.746279376e-08,exact
+6.6,LInfLclPPE,se,0.8127518,32,,0.8127518415,4.150316413e-08,exact
+6.6,LInfLclPPE,t,-0.04,32,printed -0.04; coefficient over se is -0.40,-0.4044845187,-0.3644845187,differs
+6.6,LInfFedPPE,coef,4.668755,32,,4.668755369,3.694178341e-07,exact
+6.6,LInfFedPPE,se,1.582473,32,,1.582472598,-4.020362201e-07,exact
+6.6,LInfFedPPE,t,2.95,32,,2.950291446,0.0002914460732,exact
+6.6,FRLProp,coef,-12.7407,32,,-12.74070371,-3.709519156e-06,exact
+6.6,FRLProp,se,9.685467,32,,9.685467088,8.788038386e-08,exact
+6.6,FRLProp,t,-1.32,32,,-1.31544546,0.004554539919,exact
+6.6,Day,coef,1.825257,32,,1.82525739,3.902106214e-07,exact
+6.6,Day,se,2.235405,32,,2.235404714,-2.859880084e-07,exact
+6.6,Day,t,0.82,32,,0.8165221173,-0.003477882654,exact
+6.6,L1LInfStatePPE,coef,3.735841,32,,3.735841515,5.14816977e-07,last digit
+6.6,L1LInfStatePPE,se,4.384374,32,,4.384373653,-3.466013201e-07,exact
+6.6,L1LInfStatePPE,t,0.85,32,,0.8520810064,0.002081006353,exact
+6.6,L2LInfStatePPE,coef,20.59383,32,,20.59382945,-5.546149247e-07,exact
+6.6,L2LInfStatePPE,se,3.81868,32,,3.818680174,1.743607347e-07,exact
+6.6,L2LInfStatePPE,t,5.39,32,,5.392918104,0.002918103919,exact
+6.6,L3LInfStatePPE,coef,27.46948,32,,27.46948018,1.789570234e-07,exact
+6.6,L3LInfStatePPE,se,4.418074,32,,4.418073706,-2.939609498e-07,exact
+6.6,L3LInfStatePPE,t,6.22,32,,6.217524199,-0.002475801296,exact
+6.6,const,coef,-523.3763,32,,-523.3763409,-4.089191953e-05,exact
+6.6,fit,nobs,1993,32,,1993,0,exact
+6.6,fit,ngroups,727,32,,727,0,exact
+6.6,fit,df_resid,1258,32,,1258,0,exact
+6.6,fit,fvalue,22.72,32,,22.72357035,0.003570351379,exact
+6.6,fit,r2_overall,0.39,32,printed 0.39 for 0.0390,0.03899203401,-0.351007966,differs
+6.6,fit,r2_between,0.0242,32,,0.02420382734,3.827336825e-06,exact
+6.6,fit,r2_within,0.1263,32,,0.1262605965,-3.940347456e-05,exact
+6.6,fit,sigma_u,19.79828,32,,19.79827999,-1.083209966e-08,exact
+6.6,fit,sigma_e,12.642966,32,,12.64296621,2.083918051e-07,exact
+6.6,fit,rho,0.71033016,32,,0.7103301571,-2.908943642e-09,exact

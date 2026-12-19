@@ -1,61 +1,235 @@
-"""Compare the rebuilt 2016 pipeline with every printed number in Tables 5.5 and 6.1 to 6.6."""
-from __future__ import annotations
+"""Reproduces the 2016 thesis tables from the data and compares them with print.
+
+The chain, each link written to disk so it can be inspected:
+
+1. `run_tables` fits every model in thesis2016.TABLES on the panel built from
+   the 2016 master, and computes the Table 5.5 summary statistics.
+2. `results_long` turns those results into one row per (table, row,
+   statistic); `write_outputs` saves them as outputs/thesis_2016/table_*.csv
+   and renders them in the thesis's layout in outputs/thesis_2016/tables.md.
+3. `compare` lines each reproduced number up with the number printed in the
+   thesis (published.load(), itself checked against the PDF) and grades the
+   agreement.
+"""
+
+import pathlib
 
 import pandas as pd
 
-from . import thesis2016
-from .estimators import within_fe, xtsum
-from .thesis2016_printed import TABLE_5_5, TABLES, last_digit
+from idaho_ed import estimators
+from idaho_ed import paths
+from idaho_ed import published
+from idaho_ed import thesis2016
 
-# Known differences, each explained in docs/REPRODUCTION_THESIS_2016.md.
-KNOWN_SLIPS = {
-    ("6.1", "LInfStatePPE", "coef"): "digits transposed in print (5.4806 printed as 5.4861)",
-    ("6.1", "Day", "coef"): "sign dropped in print; the printed t (-1.10) is negative",
-    ("6.1", "fit", "r2_overall"): "overall and within R-squared swapped in print",
-    ("6.1", "fit", "r2_within"): "overall and within R-squared swapped in print",
-    ("6.3", "LInfStatePPE", "se"): "digit dropped in print (2.035559 printed as 2.03559)",
-    ("6.5", "L1LInfStatePPE", "t"): "printed 0.69; coefficient over se is 2.69",
-    ("6.6", "LInfLclPPE", "t"): "printed -0.04; coefficient over se is -0.40",
-    ("6.6", "fit", "r2_overall"): "printed 0.39 for 0.0390",
-}
-# Table 6.5's fit block (N, groups, F, R-squared, sigma) belongs to a different run.
-SLIP_65_FIT = "fit block of Table 6.5 comes from a different run (8 regressors, N 2004)"
+FIT_STATISTICS = [
+    'nobs', 'ngroups', 'df_resid', 'fvalue', 'r2_within', 'r2_between',
+    'r2_overall', 'sigma_u', 'sigma_e', 'rho'
+]
 
 
-def compare(panel: pd.DataFrame | None = None) -> pd.DataFrame:
+def run_tables(
+    panel: pd.DataFrame | None = None
+) -> tuple[dict[str, estimators.FEResult], dict[str, dict[str, float]]]:
+    """Fits the thesis models and computes the Table 5.5 statistics.
+
+    Args:
+        panel: The built thesis panel; loaded from the 2016 master if None.
+
+    Returns:
+        A tuple (models, summary): models maps table number to an FEResult;
+        summary maps each Table 5.5 variable to its xtsum statistics.
+    """
     if panel is None:
-        from .data import load_thesis_2016_panel
-        panel = load_thesis_2016_panel()
-    rows = []
+        # Imported here so the module can be used without the data loaded.
+        from idaho_ed import data  # pylint: disable=import-outside-toplevel
+        panel = data.load_thesis_2016_panel()
+    models = {
+        table: estimators.within_fe(panel, outcome, regressors)
+        for table, (outcome, regressors) in thesis2016.TABLES.items()
+    }
+    summary = {
+        variable: estimators.xtsum(panel, variable)
+        for variable in thesis2016.TABLE_5_5_VARIABLES
+    }
+    return models, summary
 
-    def add(table, item, stat, printed, value):
-        unit = last_digit(printed)
-        diff = abs(float(printed) - value)
-        if diff <= 0.5 * unit + 1e-12:
-            grade = "exact"
-        elif diff <= 1.5 * unit:
-            grade = "last digit"      # one unit in the last printed digit (rounding)
-        else:
-            grade = "differs"
-        note = KNOWN_SLIPS.get((table, item, stat), "")
-        if table == "6.5" and item == "fit":
-            note = SLIP_65_FIT
-        rows.append({"table": table, "item": item, "stat": stat, "printed": printed,
-                     "reproduced": value, "grade": grade, "known_slip": note})
 
-    for var, p in TABLE_5_5.items():
-        r = xtsum(panel, var)
-        for stat, printed in p.items():
-            add("5.5", var, stat, printed, r[stat])
+def results_long(models: dict[str, estimators.FEResult],
+                 summary: dict[str, dict[str, float]]) -> pd.DataFrame:
+    """Puts every reproduced number in one long table.
 
-    for table, (y, xs) in thesis2016.TABLES.items():
-        res = within_fe(panel, y, xs)
-        p = TABLES[table]
-        for var, (c, s, t) in p["rows"].items():
-            add(table, var, "coef", c, res.params[var])
-            add(table, var, "se", s, res.bse[var])
-            add(table, var, "t", t, res.tvalues[var])
-        add(table, "const", "coef", p["const"], res.const)
-        for stat, printed in p["fit"].items():
-            add(table, "fit", stat, printed, float(getattr(res, stat)))
-    return pd.DataFrame(rows)
+    Args:
+        models: As returned by run_tables.
+        summary: As returned by run_tables.
+
+    Returns:
+        A DataFrame with columns table, row, statistic and value.
+    """
+    records = []
+    for variable, stats in summary.items():
+        for statistic, value in stats.items():
+            records.append(('5.5', variable, statistic, float(value)))
+    for table, result in models.items():
+        coefficients = result.coefficient_table()
+        for regressor in result.regressors:
+            for statistic in ['coef', 'se', 't', 'p']:
+                records.append((table, regressor, statistic,
+                                float(coefficients.loc[regressor, statistic])))
+        records.append((table, 'const', 'coef', result.const))
+        for statistic in FIT_STATISTICS:
+            records.append(
+                (table, 'fit', statistic, float(getattr(result, statistic))))
+    return pd.DataFrame(records, columns=['table', 'row', 'statistic', 'value'])
+
+
+def render_markdown(models: dict[str, estimators.FEResult],
+                    summary: dict[str, dict[str, float]]) -> str:
+    """Renders the reproduced tables in the layout of the thesis.
+
+    Args:
+        models: As returned by run_tables.
+        summary: As returned by run_tables.
+
+    Returns:
+        Markdown text with Table 5.5 and Tables 6.1 to 6.6.
+    """
+    lines = [
+        '# 2016 thesis tables, reproduced', '',
+        'Generated by `scripts/reproduce_thesis_2016.py` from '
+        '`data/legacy/thesis_2016`; do not edit by hand. Every number is '
+        'computed; `outputs/thesis_2016/comparison.csv` lines each one up with '
+        'the printed thesis.', '',
+        '## Table 5.5: summary statistics (xtsum, by cohort)', '',
+        f'Math2.do line {thesis2016.DO_FILE_LINES["5.5"]}.', '',
+        '| Variable | N | n (cohorts) | Mean | SD overall | SD between '
+        '| SD within |', '|---|---|---|---|---|---|---|'
+    ]
+    for variable, s in summary.items():
+        lines.append(f'| {variable} | {s["N"]} | {s["n"]} | {s["mean"]:.7g} | '
+                     f'{s["sd_overall"]:.7g} | {s["sd_between"]:.7g} | '
+                     f'{s["sd_within"]:.7g} |')
+    for table, r in models.items():
+        line = thesis2016.DO_FILE_LINES[table]
+        where = (f'Math2.do line {line}'
+                 if line else 'not in Math2.do (most likely run interactively)')
+        lines += [
+            '',
+            f'## Table {table}: fixed effects by cohort, outcome `{r.outcome}`',
+            '', f'{where}. Conventional standard errors, as `xtreg, fe`.', '',
+            '| Variable | Coef. | Std. err. | t | P>\\|t\\| |',
+            '|---|---|---|---|---|'
+        ]
+        coefficients = r.coefficient_table()
+        for regressor in r.regressors:
+            c = coefficients.loc[regressor]
+            lines.append(f'| {regressor} | {c["coef"]:.7g} | {c["se"]:.7g} | '
+                         f'{c["t"]:.2f} | {c["p"]:.3f} |')
+        lines += [
+            f'| _cons | {r.const:.7g} | | | |', '',
+            f'N = {r.nobs}; groups = {r.ngroups}; '
+            f'F({len(r.regressors)}, {r.df_resid}) = {r.fvalue:.2f}; '
+            f'R-squared within {r.r2_within:.4f}, between {r.r2_between:.4f}, '
+            f'overall {r.r2_overall:.4f}; sigma_u = {r.sigma_u:.7g}, '
+            f'sigma_e = {r.sigma_e:.7g}, rho = {r.rho:.7g}.'
+        ]
+    return '\n'.join(lines) + '\n'
+
+
+def compare(reproduced: pd.DataFrame,
+            printed: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Lines up reproduced numbers with printed ones and grades the agreement.
+
+    Grades: 'exact' agrees to every printed digit; 'last digit' differs by one
+    unit in the last printed digit (rounding); 'differs' otherwise. A 'differs'
+    row should carry a print_slip explanation from published_values.csv.
+
+    Args:
+        reproduced: As returned by results_long.
+        printed: As returned by published.load(); loaded if None.
+
+    Returns:
+        The printed values joined to the reproduced ones, with columns
+        reproduced, difference and grade added.
+
+    Raises:
+        ValueError: A printed value has no reproduced counterpart.
+    """
+    if printed is None:
+        printed = published.load()
+    merged = printed.merge(reproduced,
+                           on=['table', 'row', 'statistic'],
+                           how='left',
+                           validate='one_to_one')
+    if merged['value'].isna().any():
+        missing = merged[merged['value'].isna()]
+        raise ValueError(f'No reproduced value for:\n{missing}')
+    merged = merged.rename(columns={'value': 'reproduced'})
+    merged['difference'] = merged['reproduced'] - merged['printed'].astype(
+        float)
+
+    def grade(row: tuple) -> str:
+        """Grades one row.
+
+        Args:
+            row: A row of `merged`.
+
+        Returns:
+            'exact', 'last digit' or 'differs'.
+        """
+        unit = published.last_digit_unit(row.printed)
+        if abs(row.difference) <= 0.5 * unit + 1e-12:
+            return 'exact'
+        if abs(row.difference) <= 1.5 * unit:
+            return 'last digit'
+        return 'differs'
+
+    merged['grade'] = [grade(r) for r in merged.itertuples()]
+    return merged
+
+
+def write_outputs(out_dir: pathlib.Path | None = None) -> pd.DataFrame:
+    """Runs the reproduction and writes every output.
+
+    Writes table_5_5.csv and table_6_*.csv (one per table), tables.md (the
+    thesis layout) and comparison.csv (printed against reproduced).
+
+    Args:
+        out_dir: Folder to write to; outputs/thesis_2016 if None.
+
+    Returns:
+        The comparison DataFrame.
+    """
+    out_dir = out_dir or paths.THESIS_2016_OUTPUTS
+    out_dir.mkdir(parents=True, exist_ok=True)
+    models, summary = run_tables()
+    long = results_long(models, summary)
+    for table, rows in long.groupby('table', sort=False):
+        name = 'table_' + table.replace('.', '_') + '.csv'
+        rows.drop(columns='table').to_csv(out_dir / name,
+                                          index=False,
+                                          float_format='%.10g')
+    (out_dir / 'tables.md').write_text(render_markdown(models, summary),
+                                       encoding='utf-8')
+    comparison = compare(long)
+    comparison.to_csv(out_dir / 'comparison.csv',
+                      index=False,
+                      float_format='%.10g')
+    return comparison
+
+
+def read_outputs(out_dir: pathlib.Path | None = None) -> pd.DataFrame:
+    """Reads the committed table_*.csv files back into one long table.
+
+    Args:
+        out_dir: Folder to read; outputs/thesis_2016 if None.
+
+    Returns:
+        A DataFrame like results_long's.
+    """
+    out_dir = out_dir or paths.THESIS_2016_OUTPUTS
+    frames = []
+    for path in sorted(out_dir.glob('table_*.csv')):
+        frame = pd.read_csv(path)
+        frame.insert(0, 'table', path.stem[len('table_'):].replace('_', '.'))
+        frames.append(frame)
+    return pd.concat(frames, ignore_index=True)
